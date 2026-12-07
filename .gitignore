@@ -1,0 +1,21 @@
+node_modules/
+.next/
+.vercel/
+next-env.d.ts
+.env*
+!.env.example
+
+# AI assistants, agents and skills
+.agent/
+.agents/
+.claude/
+.codex/
+.gemini/
+.cursor/
+.windsurf/
+.github/copilot-instructions.md
+.impeccable/
+AGENTS.md
+CLAUDE.md
+CLAUDE.local.md
+GEMINI.md

@@ -1,0 +1,28 @@
+{
+  "name": "luxsuits",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "test": "node --test \"test/*.test.js\"",
+    "db:migrate": "node --env-file=.env.local scripts/migrate.js",
+    "db:seed": "node --env-file=.env.local scripts/seed.js",
+    "photo:upload": "node --env-file=.env.local scripts/upload-photo.js"
+  },
+  "dependencies": {
+    "@neondatabase/serverless": "^1.2.2",
+    "@vercel/blob": "^2.9.0",
+    "next": "^16.4.6",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "@electric-sql/pglite": "^0.6.1"
+  }
+}
