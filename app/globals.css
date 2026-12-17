@@ -99,15 +99,13 @@ body:has(.hero) .top { position: absolute; inset: 0 0 auto; z-index: 10; color: 
 .tabs button, .views button { min-height: 44px; padding: 0; border: 0; background: none; color: var(--muted); font: inherit; font-size: 1.1rem; cursor: pointer; }
 .tabs button[aria-pressed='true'], .views button[aria-pressed='true'] { color: var(--black); font-weight: 800; text-decoration: underline; text-decoration-thickness: 3px; text-underline-offset: .4em; }
 .rack { --card: clamp(13rem, 17vw, 16.5rem); --pitch: clamp(7rem, 9vw, 9.5rem); --shift: 3.5; }
-.rail { height: 4px; background: var(--gold); }
-.rack-cards { display: flex; list-style: none; margin: 0; padding: 0 calc(50% - var(--pitch) / 2) 1.5rem; overflow-x: auto; overflow-y: hidden; overscroll-behavior-x: contain; scroll-snap-type: x mandatory; scrollbar-width: none; }
+.rack-cards { display: flex; list-style: none; margin: 0; padding: 0 calc(50% - var(--pitch) / 2) 3.25rem; overflow-x: auto; overflow-y: hidden; overscroll-behavior-x: contain; scroll-snap-type: x mandatory; scrollbar-width: none; }
 .rack-cards::-webkit-scrollbar { display: none; }
 .rack-cards[data-dragging] { scroll-snap-type: none; cursor: grabbing; user-select: none; }
 .rack-cards li { flex: 0 0 var(--pitch); min-width: 0; position: relative; scroll-snap-align: center; scroll-snap-stop: always; display: flex; justify-content: center; }
-.rack-card { display: block; flex: 0 0 var(--card); padding-top: 1.75rem; position: relative; text-decoration: none; transform-origin: 50% 0; }
-/* The hanger stem that ties each card to the rail */
-.rack-card::before { content: ''; position: absolute; top: -1rem; left: 50%; width: 2px; height: 2.75rem; background: var(--black); }
+.rack-card { display: block; flex: 0 0 var(--card); padding-top: 2rem; position: relative; text-decoration: none; transform-origin: 50% 60%; }
 .rack-card .photo { border-radius: var(--radius); outline: 2px solid var(--white); box-shadow: 0 10px 28px -14px rgb(0 0 0 / .55); transition: translate .3s var(--ease); }
+.rack-card .photo::after { content: ''; position: absolute; inset: 0; background: var(--white); opacity: var(--fade, 0); pointer-events: none; }
 .rack-card:focus-visible { outline: none; }
 .rack-card:focus-visible .photo { outline: 3px solid var(--black); outline-offset: -8px; box-shadow: inset 0 0 0 100px transparent, 0 0 0 3px var(--white); }
 @media (hover: hover) and (pointer: fine) {

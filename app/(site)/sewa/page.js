@@ -1,8 +1,8 @@
 import Link from 'next/link';
-import { BookingFlow } from '../../components/booking-flow.js';
-import { getSizes, getSuit } from '../../lib/catalog.js';
-import { parseEventDate } from '../../lib/dates.js';
-import { toQuery } from '../../lib/options.js';
+import { BookingFlow } from '../../../components/booking-flow.js';
+import { getSizes, getSuit } from '../../../lib/catalog.js';
+import { parseEventDate } from '../../../lib/dates.js';
+import { toQuery } from '../../../lib/options.js';
 
 export const metadata = { title: 'Sewa', robots: { index: false } };
 

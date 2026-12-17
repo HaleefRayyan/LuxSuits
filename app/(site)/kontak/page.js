@@ -1,4 +1,4 @@
-import { SHOP, whatsappUrl } from '../../lib/options.js';
+import { SHOP, whatsappUrl } from '../../../lib/options.js';
 
 export const metadata = { title: 'Kontak', description: 'Alamat, jam buka, dan WhatsApp LuxSuits.' };
 

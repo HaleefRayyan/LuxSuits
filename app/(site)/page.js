@@ -1,13 +1,13 @@
 import Image from 'next/image';
 import Link from 'next/link';
-import { DateDialog } from '../components/date-dialog.js';
-import { Faq } from '../components/faq.js';
-import { HomeRack } from '../components/home-rack.js';
-import { Lookbook } from '../components/lookbook.js';
-import { Steps } from '../components/steps.js';
-import { getSuit, listSuits } from '../lib/catalog.js';
-import { addDays, earliestEvent, formatDate, parseEventDate } from '../lib/dates.js';
-import { formatPrice, SHOP } from '../lib/options.js';
+import { DateDialog } from '../../components/date-dialog.js';
+import { Faq } from '../../components/faq.js';
+import { HomeRack } from '../../components/home-rack.js';
+import { Lookbook } from '../../components/lookbook.js';
+import { Steps } from '../../components/steps.js';
+import { getSuit, listSuits } from '../../lib/catalog.js';
+import { addDays, earliestEvent, formatDate, parseEventDate } from '../../lib/dates.js';
+import { formatPrice, SHOP } from '../../lib/options.js';
 
 export const dynamic = 'force-dynamic';
 

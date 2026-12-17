@@ -1,7 +1,7 @@
 import Link from 'next/link';
-import { Faq } from '../../components/faq.js';
-import { Steps } from '../../components/steps.js';
-import { formatPrice, SHOP } from '../../lib/options.js';
+import { Faq } from '../../../components/faq.js';
+import { Steps } from '../../../components/steps.js';
+import { formatPrice, SHOP } from '../../../lib/options.js';
 
 export const metadata = { title: 'Cara sewa', description: 'Langkah sewa, pengantaran, pengembalian, dan panduan ukuran.' };
 

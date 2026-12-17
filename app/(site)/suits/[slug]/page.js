@@ -2,11 +2,11 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { cache, ViewTransition } from 'react';
-import { SuitBooking } from '../../../components/suit-booking.js';
-import { SuitGrid } from '../../../components/suit-grid.js';
-import { getSizes, getSuit, listSuits } from '../../../lib/catalog.js';
-import { addDays, earliestEvent, parseEventDate } from '../../../lib/dates.js';
-import { formatPrice, OCCASIONS, readFilters, toQuery, whatsappUrl } from '../../../lib/options.js';
+import { SuitBooking } from '../../../../components/suit-booking.js';
+import { SuitGrid } from '../../../../components/suit-grid.js';
+import { getSizes, getSuit, listSuits } from '../../../../lib/catalog.js';
+import { addDays, earliestEvent, parseEventDate } from '../../../../lib/dates.js';
+import { formatPrice, OCCASIONS, readFilters, toQuery, whatsappUrl } from '../../../../lib/options.js';
 
 const loadSuit = cache(getSuit);
 

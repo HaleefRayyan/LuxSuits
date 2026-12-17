@@ -1,10 +1,10 @@
 import Link from 'next/link';
-import { CatalogControls } from '../../../components/catalog-controls.js';
-import { Rack } from '../../../components/rack.js';
-import { SuitGrid } from '../../../components/suit-grid.js';
-import { listSuits } from '../../../lib/catalog.js';
-import { addDays, earliestEvent, formatDate, parseEventDate } from '../../../lib/dates.js';
-import { readFilters, toQuery, whatsappUrl } from '../../../lib/options.js';
+import { CatalogControls } from '../../../../components/catalog-controls.js';
+import { Rack } from '../../../../components/rack.js';
+import { SuitGrid } from '../../../../components/suit-grid.js';
+import { listSuits } from '../../../../lib/catalog.js';
+import { addDays, earliestEvent, formatDate, parseEventDate } from '../../../../lib/dates.js';
+import { readFilters, toQuery, whatsappUrl } from '../../../../lib/options.js';
 
 export const metadata = { title: 'Koleksi' };
 
@@ -36,7 +36,7 @@ export default async function Suits({ searchParams }) {
             <p className="muted">{suits.length} setelan{date && ` tersedia untuk ${formatDate(date)}`}</p>
             {view === 'rak'
               ? <div className="bleed"><Rack key={query} id="koleksi" suits={rackSuits} query={query} /></div>
-              : <SuitGrid suits={suits} query={query} />}
+              : <SuitGrid suits={suits} query={query} eager={3} />}
             {view === 'rak' && suits.length > rackSuits.length && (
               <p><Link href={`/suits${toQuery({ date, ...filters, view: 'semua' })}`}>Lihat semua {suits.length} setelan</Link></p>
             )}

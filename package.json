@@ -8,6 +8,7 @@
   },
   "scripts": {
     "dev": "next dev",
+    "dev:sample": "node scripts/dev-sample.js",
     "build": "next build",
     "start": "next start",
     "test": "node --test \"test/*.test.js\"",

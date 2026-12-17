@@ -8,7 +8,7 @@ import { formatPrice } from '../lib/options.js';
 const useIsomorphicLayoutEffect = typeof window === 'undefined' ? useEffect : useLayoutEffect;
 const clamp = (n, min, max) => Math.min(max, Math.max(min, n));
 
-// The rail repeats the suits this many times. Whenever it comes to rest it
+// The rack repeats the suits this many times. Whenever it comes to rest it
 // jumps, unseen, to the same suit in the middle copy, so it never runs out.
 const COPIES = 5;
 const MIDDLE = 2;
@@ -21,7 +21,8 @@ function Arrow({ flip }) {
   );
 }
 
-// Suits overlapping on an endless rail with one pulled forward. Built on
+// Suits overlapping on an endless rack with the front one larger and the
+// others faded. Built on
 // native scrolling, so touch has momentum and can be interrupted. Only the
 // middle copy is exposed to keyboards and screen readers. id keeps the
 // position when the customer comes back.
@@ -43,7 +44,8 @@ export function Rack({ suits, id, query = '' }) {
     return { step: el.firstElementChild.getBoundingClientRect().width, shift: shift * el.clientWidth / 100 };
   }, []);
 
-  // Positions every card from the scroll offset, writing transforms directly.
+  // Positions, sizes and fades every card from the scroll offset, writing
+  // styles directly.
   const layout = useCallback(() => {
     const el = scroller.current;
     const { step, shift } = metrics();
@@ -52,8 +54,11 @@ export function Rack({ suits, id, query = '' }) {
       const away = n - position;
       const near = clamp(away, -1, 1);
       li.style.zIndex = 100 - Math.round(Math.abs(away));
-      li.firstElementChild.style.transform =
-        `translate3d(${near * shift}px, ${Math.abs(near) * 12}px, 0) scale(${1 - Math.abs(near) * 0.08})`;
+      const card = li.firstElementChild;
+      card.style.transform =
+        `translate3d(${near * shift}px, ${Math.abs(near) * 12}px, 0) scale(${1.1 - Math.abs(near) * 0.18})`;
+      // A white veil rather than opacity, so overlapping cards don't show through.
+      card.style.setProperty('--fade', Math.min(Math.abs(away), 2) * 0.25);
     });
     slot.current = clamp(Math.round(position), 0, el.children.length - 1);
     setFront(slot.current % total);
@@ -138,7 +143,7 @@ export function Rack({ suits, id, query = '' }) {
     d.lastTime = event.timeStamp;
   }
 
-  // Settles on a card; snapping returns once the rail is at rest.
+  // Settles on a card; snapping returns once the rack is at rest.
   function onPointerUp() {
     const d = drag.current;
     drag.current = null;
@@ -166,7 +171,6 @@ export function Rack({ suits, id, query = '' }) {
 
   return (
     <div className="rack" data-stacked={stacked || undefined}>
-      <div className="rail" aria-hidden="true" />
       <ul
         ref={scroller}
         className="rack-cards"
