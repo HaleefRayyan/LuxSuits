@@ -362,3 +362,11 @@ fieldset.side-stack { min-width: 0; }
 .range label { flex: none; }
 .report-grid .block + .block { margin-top: 0; }
 @media (max-width: 560px) { .range, .range label { flex: 1 1 100%; width: auto; } }
+
+/* Customer requests */
+.request-block { margin-bottom: 2.25rem; border-top-color: var(--gold); }
+.request-block > .muted { margin: -1rem 0 1rem; }
+.request-block .note { margin-top: 1rem; }
+.request-block .hint-text { display: block; margin-top: .6rem; }
+.request-buttons { display: flex; flex-wrap: wrap; gap: .6rem; margin-top: 1.25rem; }
+.request-flag { display: block; color: var(--black); font-weight: 600; }

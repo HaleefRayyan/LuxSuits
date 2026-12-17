@@ -4,7 +4,8 @@ import Link from 'next/link';
 import { useActionState, useEffect, useRef, useState } from 'react';
 import { lookUpBooking } from '../app/(site)/cek-pesanan/actions.js';
 import { bookingCode, formatTime, KIND, PAYMENT_TYPE } from '../lib/admin-labels.js';
-import { addDays, formatDate } from '../lib/dates.js';
+import { formatDate } from '../lib/dates.js';
+import { BookingRequests } from './booking-requests.js';
 import { formatPrice, SHOP, whatsappUrl } from '../lib/options.js';
 
 const TITLE = {
@@ -36,7 +37,7 @@ function Progress({ b }) {
   );
 }
 
-function NextSteps({ b, today }) {
+function NextSteps({ b, today, values }) {
   const code = bookingCode(b.id);
   const ask = (text, label = 'Tanya lewat WhatsApp') => (
     <p><a className="button quiet" href={whatsappUrl(`Halo LuxSuits, saya ${b.name}, pesanan ${code}. ${text}`)}>{label}</a></p>
@@ -87,7 +88,6 @@ function NextSteps({ b, today }) {
     </>;
   }
   // confirmed
-  const freeUntil = addDays(b.event_date, -7);
   return <>
     <dl>
       <dt>{delivery ? 'Diantar' : 'Ambil'}</dt><dd>{formatDate(b.pickup_date)}</dd>
@@ -96,11 +96,8 @@ function NextSteps({ b, today }) {
       <dt>Bawa</dt><dd>Nomor pesanan {code} dan kartu identitas</dd>
     </dl>
     <p>Kecocokan ukuran kami periksa bersama Anda saat {delivery ? 'setelan diantar' : 'pengambilan'}.</p>
-    <h3 className="status-sub">Ganti tanggal</h3>
-    {today <= freeUntil
-      ? <p>Gratis sampai {formatDate(freeUntil)}, selama setelan masih tersedia.</p>
-      : <p>Batas ganti tanggal gratis sudah lewat. Hubungi kami bila perlu bantuan.</p>}
-    {ask('Saya ingin mengganti tanggal acara.', 'Minta ganti tanggal')}
+    <h3 className="status-sub">Ganti tanggal atau batalkan</h3>
+    <BookingRequests b={b} today={today} values={values} />
   </>;
 }
 
@@ -143,7 +140,7 @@ export function BookingStatus({ code }) {
           <p className="status-code">Pesanan {bookingCode(b.id)} · {b.name}</p>
           <h1 ref={heading} tabIndex={-1}>{TITLE[b.state]}</h1>
           <Progress b={b} />
-          <div className="status-next"><NextSteps b={b} today={state.today} /></div>
+          <div className="status-next"><NextSteps b={b} today={state.today} values={state.values} /></div>
           <p><button type="button" className="link-button" onClick={() => setDismissed(state)}>Cek pesanan lain</button></p>
         </div>
         <Summary b={b} />

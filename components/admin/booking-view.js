@@ -5,7 +5,8 @@ import { useId, useRef, useState } from 'react';
 import {
   bookingCode, bookingFees, bookingTotal, customerWhatsappUrl, formatTime, KIND, PAYMENT, PAYMENT_TYPE,
 } from '../../lib/admin-labels.js';
-import { addDays, daysBetween, formatDate, formatShortDate } from '../../lib/dates.js';
+import { addDays, daysBetween, formatDate, formatShortDate, today as jakartaDay } from '../../lib/dates.js';
+import { cancellationRefund, isFree } from '../../lib/requests.js';
 import { formatPrice, SHOP } from '../../lib/options.js';
 import { StatusBadge } from './status-badge.js';
 
@@ -23,6 +24,11 @@ function initialHistory(b) {
   }
   if (b.state === 'returned') events.push({ day: b.return_date, text: 'Dikembalikan dan dicek' });
   if (b.state === 'cancelled') events.push({ text: 'Pesanan dibatalkan' });
+  if (b.request) {
+    events.push({ at: b.request.created_at, text: b.request.kind === 'date'
+      ? `Pelanggan minta ganti tanggal ke ${formatShortDate(b.request.new_event_date)}`
+      : 'Pelanggan minta pembatalan' });
+  }
   return events;
 }
 
@@ -39,6 +45,62 @@ function Dialog({ dialog, title, children, onSubmit, submit, danger }) {
         </div>
       </form>
     </dialog>
+  );
+}
+
+// A pending customer request, with what approving it would do.
+function RequestPanel({ b, canCancel, onApprove, onDecline }) {
+  const r = b.request;
+  const asked = jakartaDay(new Date(r.created_at));
+  const delivery = b.fulfillment === 'delivery';
+  const refund = r.kind === 'cancel' ? cancellationRefund({ ...b, fees: bookingFees(b) }, asked) : null;
+  const canDecide = r.kind === 'date' || canCancel;
+  return (
+    <section className="block request-block" aria-labelledby="request-title">
+      <h2 id="request-title">{r.kind === 'date' ? 'Permintaan ganti tanggal' : 'Permintaan pembatalan'}</h2>
+      <p className="muted">Dikirim pelanggan {formatTime(r.created_at)}</p>
+      {r.kind === 'date' ? (
+        <>
+          <dl>
+            <dt>Acara sekarang</dt><dd>{formatDate(b.event_date)}</dd>
+            <dt>Acara baru</dt><dd><strong>{formatDate(r.new_event_date)}</strong></dd>
+            <dt>{delivery ? 'Dikirim' : 'Diambil'}</dt><dd>{formatShortDate(addDays(r.new_event_date, -1))}</dd>
+            <dt>Kembali</dt><dd>{formatShortDate(addDays(r.new_event_date, 1))}</dd>
+          </dl>
+          {r.available
+            ? <p>Ukuran pelanggan tersedia pada tanggal baru. {isFree(b.event_date, asked) ? 'Gratis: diminta 7 hari atau lebih sebelum acara.' : ''}</p>
+            : <p className="error">Ukuran pelanggan tidak tersedia pada tanggal baru. Tolak, lalu tawarkan tanggal lain lewat WhatsApp.</p>}
+        </>
+      ) : (
+        <>
+          <table className="money">
+            <caption className="sr">Dana yang dikembalikan</caption>
+            <tbody>
+              <tr><th scope="row">Sewa{refund.early ? '' : ' (separuh)'}</th><td>{formatPrice(refund.rental)}</td></tr>
+              {refund.fees > 0 && <tr><th scope="row">Antar dan jemput</th><td>{formatPrice(refund.fees)}</td></tr>}
+              <tr><th scope="row">Deposit</th><td>{formatPrice(refund.deposit)}</td></tr>
+              <tr className="total"><th scope="row">Dikembalikan</th><td>{formatPrice(r.refund_amount)}</td></tr>
+            </tbody>
+          </table>
+          <p className="hint-text">
+            {refund.early
+              ? 'Diminta 7 hari atau lebih sebelum acara: semua pembayaran kembali.'
+              : `Diminta kurang dari 7 hari sebelum acara: ${formatPrice(refund.kept)} dari sewa tidak dikembalikan.`}
+          </p>
+        </>
+      )}
+      {r.reason && <div className="note"><p>{r.reason}</p></div>}
+      {canDecide ? (
+        <div className="request-buttons">
+          <button type="button" className={r.kind === 'cancel' ? 'button danger' : 'button'} disabled={r.kind === 'date' && !r.available} onClick={onApprove}>
+            {r.kind === 'date' ? 'Setujui ganti tanggal' : 'Setujui pembatalan'}
+          </button>
+          <button type="button" className="button quiet" onClick={onDecline}>Tolak</button>
+        </div>
+      ) : (
+        <p className="hint-text">Pembatalan dengan pengembalian dana disetujui oleh pemilik.</p>
+      )}
+    </section>
   );
 }
 
@@ -118,6 +180,22 @@ export function BookingView({ booking, today, role }) {
 
       <div className="detail-grid">
         <div>
+          {b.request && (
+            <RequestPanel b={b} canCancel={canCancel}
+              onApprove={() => {
+                const r = b.request;
+                if (r.kind === 'date') {
+                  record(`Ganti tanggal disetujui, acara ${formatShortDate(r.new_event_date)}`, {
+                    request: null, event_date: r.new_event_date,
+                    pickup_date: addDays(r.new_event_date, -1), return_date: addDays(r.new_event_date, 1),
+                  }, 'Tanggal acara diganti. Kabari pelanggan lewat WhatsApp.');
+                } else {
+                  record('Pembatalan disetujui', { request: null, state: 'cancelled' },
+                    `Pesanan dibatalkan. ${formatPrice(r.refund_amount)} dikembalikan lewat Midtrans.`);
+                }
+              }}
+              onDecline={() => record('Permintaan pelanggan ditolak', { request: null }, 'Permintaan ditolak. Kabari pelanggan lewat WhatsApp.')} />
+          )}
           {reviewNeeded && (
             <div className="alert block-gap">
               <p><strong>Jumlah pembayaran tidak cocok.</strong> Midtrans mencatat {formatPrice(payment.amount)}, tagihan {formatPrice(total)}. Cek transaksi {payment.order_id} di dasbor Midtrans sebelum setelan diserahkan.</p>

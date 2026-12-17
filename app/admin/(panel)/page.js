@@ -3,6 +3,7 @@ import { QuickAction } from '../../../components/admin/quick-action.js';
 import { listBookings } from '../../../lib/admin.js';
 import { bookingCode, customerWhatsappUrl, effectiveStatus, KIND } from '../../../lib/admin-labels.js';
 import { addDays, daysBetween, formatDate, formatShortDate, today } from '../../../lib/dates.js';
+import { formatPrice } from '../../../lib/options.js';
 
 export const dynamic = 'force-dynamic';
 
@@ -56,6 +57,7 @@ export default async function TodayPage() {
   const deliveries = outToday.filter((b) => b.fulfillment === 'delivery');
   const returns = bookings.filter((b) => b.state === 'picked_up' && b.return_date === now);
   const holds = bookings.filter((b) => b.state === 'held').sort((a, b) => a.hold_expires_at.localeCompare(b.hold_expires_at));
+  const requests = bookings.filter((b) => b.request_id);
   const prepare = bookings.filter((b) => b.state === 'confirmed' && b.pickup_date === tomorrow);
 
   const tally = [
@@ -64,6 +66,7 @@ export default async function TodayPage() {
     ['dikirim', 'Dikirim', deliveries],
     ['kembali', 'Kembali', returns],
     ['menunggu', 'Menunggu bayar', holds],
+    ['permintaan', 'Permintaan', requests],
     ['dicek', 'Perlu dicek', review, true],
   ];
 
@@ -103,6 +106,12 @@ export default async function TodayPage() {
         <Group id="dicek" title="Pembayaran perlu dicek" items={review} urgent empty="Semua pembayaran cocok." render={{
           meta: () => 'Jumlah yang dibayar tidak sama dengan tagihan.',
           action: (b) => <Link className="button quiet" href={`/admin/pesanan/${b.id}`}>Buka pesanan</Link>,
+        }} />
+        <Group id="permintaan" title="Permintaan pelanggan" items={requests} empty="Tidak ada permintaan yang menunggu." render={{
+          meta: (b) => (b.request_kind === 'date'
+            ? `Minta ganti tanggal acara dari ${formatShortDate(b.event_date)} ke ${formatShortDate(b.request_date)}`
+            : `Minta batal, ${formatPrice(b.request_refund)} dikembalikan`),
+          action: (b) => <Link className="button" href={`/admin/pesanan/${b.id}`}>Tinjau</Link>,
         }} />
         <Group id="diambil" title="Diambil di toko hari ini" items={pickups} empty="Tidak ada pengambilan hari ini." render={{
           meta: (b) => b.notes || null,

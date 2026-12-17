@@ -12,6 +12,7 @@ export const metadata = { title: 'Pesanan' };
 const TABS = [
   ['', 'Semua'],
   ['active', 'Berjalan'],
+  ['requests', 'Permintaan'],
   ['held', 'Menunggu bayar'],
   ['confirmed', 'Dikonfirmasi'],
   ['picked_up', 'Sedang disewa'],
@@ -20,8 +21,9 @@ const TABS = [
   ['closed', 'Batal dan kedaluwarsa'],
 ];
 
-function matches(tab, state) {
+function matches(tab, { state, request_id }) {
   if (!tab) return true;
+  if (tab === 'requests') return Boolean(request_id);
   if (tab === 'active') return ['held', 'confirmed', 'picked_up', 'late'].includes(state);
   if (tab === 'picked_up') return state === 'picked_up' || state === 'late';
   if (tab === 'closed') return state === 'cancelled' || state === 'expired';
@@ -34,7 +36,7 @@ export default async function BookingsPage({ searchParams }) {
   const tab = TABS.some(([key]) => key === params.status) ? params.status : '';
   const now = today();
   const all = (await listBookings({ q, today: now })).map((b) => ({ ...b, state: effectiveStatus(b, now) }));
-  const shown = all.filter((b) => matches(tab, b.state));
+  const shown = all.filter((b) => matches(tab, b));
 
   return (
     <>
@@ -57,7 +59,7 @@ export default async function BookingsPage({ searchParams }) {
 
       <ul className="status-tabs" aria-label="Saring menurut status">
         {TABS.map(([key, label]) => {
-          const count = all.filter((b) => matches(key, b.state)).length;
+          const count = all.filter((b) => matches(key, b)).length;
           return (
             <li key={key}>
               <Link href={`/admin/pesanan${toQuery({ status: key, q })}`} aria-current={key === tab ? 'page' : undefined}>
@@ -103,6 +105,7 @@ export default async function BookingsPage({ searchParams }) {
                   <td className="cell-side">
                     <StatusBadge status={b.state} />
                     {b.needs_review && <small className="error">Perlu dicek</small>}
+                    {b.request_id && <small className="request-flag">{b.request_kind === 'date' ? 'Minta ganti tanggal' : 'Minta batal'}</small>}
                   </td>
                   <td className="num hide-narrow">{formatPrice(bookingTotal(b))}</td>
                 </tr>

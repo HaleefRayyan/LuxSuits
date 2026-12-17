@@ -96,3 +96,12 @@ WHERE r.booking_id = b.id AND c.name = 'Eko Prasetyo';
 INSERT INTO refunds (booking_id, payment_id, amount, kind, reason, status, created_at)
 SELECT b.id, p.id, p.amount, 'cancellation', 'Acara diundur', 'done', p.updated_at + interval '1 day'
 FROM bookings b JOIN payments p ON p.booking_id = b.id WHERE b.status = 'cancelled';
+
+-- Two requests waiting for the shop: a free date change, and a late
+-- cancellation that gets half the rental back.
+INSERT INTO change_requests (booking_id, kind, new_event_date, reason, created_at)
+SELECT b.id, 'date', b.event_date + 7, 'Wisuda diundur satu minggu oleh kampus.', now() - interval '5 hours'
+FROM bookings b JOIN customers c ON c.id = b.customer_id WHERE c.name = 'Kevin Santoso';
+INSERT INTO change_requests (booking_id, kind, refund_amount, reason, created_at)
+SELECT b.id, 'cancel', (round(b.rental_total / 2000.0) * 1000)::int + b.deposit_total, 'Acara keluarga mendadak.', now() - interval '2 hours'
+FROM bookings b JOIN customers c ON c.id = b.customer_id WHERE c.name = 'Taufik Ramadhan';
