@@ -1,3 +1,4 @@
+import Link from 'next/link';
 import { SHOP, whatsappUrl } from '../lib/options.js';
 
 const FAQ = [
@@ -6,6 +7,7 @@ const FAQ = [
   ['Bagaimana kalau ukurannya kurang pas?', 'Ukuran jas dan celana bisa dipilih terpisah. Kecocokannya diperiksa saat pengambilan.'],
   ['Bisakah mengganti tanggal?', 'Bisa tanpa biaya sampai 7 hari sebelum acara, selama setelan masih tersedia. Setelah itu pembatalan mendapat pengembalian sebagian.'],
   ['Apakah perlu mencuci sendiri?', 'Tidak. Pencucian sudah kami urus.'],
+  ['Di mana saya bisa melihat status pesanan?', <>Buka <Link href="/cek-pesanan">Cek pesanan</Link>, lalu masukkan kode pesanan dan nomor WhatsApp Anda.</>],
 ];
 
 export function Faq() {

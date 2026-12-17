@@ -26,7 +26,9 @@ function validate(form) {
 
 // Creates or edits a suit, its photos and its garments. Frontend only: saving
 // keeps the changes in this page until it is reloaded.
-export function SuitForm({ suit }) {
+export function SuitForm({ suit, role = 'owner' }) {
+  // Staff may change garment conditions only.
+  const locked = role !== 'owner';
   const isNew = !suit;
   const [saved, setSaved] = useState(() => (suit ? { ...EMPTY, ...suit } : EMPTY));
   const [form, setForm] = useState(saved);
@@ -94,9 +96,10 @@ export function SuitForm({ suit }) {
 
   return (
     <form onSubmit={save} noValidate>
+      {locked && <p className="note block-note">Anda masuk sebagai staf: hanya kondisi barang yang bisa diubah. Harga, foto, dan tampilan di situs diatur pemilik.</p>}
       <div className="form-cols">
         <div>
-          <section className="block" aria-labelledby="info-title">
+          <fieldset className="block" disabled={locked} aria-labelledby="info-title">
             <h2 id="info-title">Info setelan</h2>
             <div className="fields">
               <label className="wide">
@@ -144,7 +147,7 @@ export function SuitForm({ suit }) {
                 {error('occasions')}
               </fieldset>
             </div>
-          </section>
+          </fieldset>
 
           <section className="block" aria-labelledby="garments-title">
             <h2 id="garments-title">Barang</h2>
@@ -192,12 +195,12 @@ export function SuitForm({ suit }) {
                   {sizes.map((s) => <option key={s}>{s}</option>)}
                 </select>
               </label>
-              <button type="button" className="button quiet" onClick={addGarment}>Tambah barang</button>
+              <button type="button" className="button quiet" onClick={addGarment} disabled={locked}>Tambah barang</button>
             </div>
           </section>
         </div>
 
-        <div className="side-stack">
+        <fieldset className="side-stack" disabled={locked}>
           <section className="block" aria-labelledby="publish-title">
             <h2 id="publish-title">Tampil di situs</h2>
             <label className="switch">
@@ -229,7 +232,7 @@ export function SuitForm({ suit }) {
             </ul>
             {error('photos')}
           </section>
-        </div>
+        </fieldset>
       </div>
 
       <div className="save-bar">

@@ -1,9 +1,14 @@
 import Link from 'next/link';
+import { OwnerOnly } from '../../../../../components/admin/owner-only.js';
 import { SuitForm } from '../../../../../components/admin/suit-form.js';
+import { getRole } from '../../../../../lib/role.js';
+
+export const dynamic = 'force-dynamic';
 
 export const metadata = { title: 'Tambah setelan' };
 
-export default function NewSuitPage() {
+export default async function NewSuitPage() {
+  if (await getRole() !== 'owner') return <OwnerOnly title="Tambah setelan" />;
   return (
     <>
       <p className="crumb"><Link href="/admin/setelan">← Semua setelan</Link></p>

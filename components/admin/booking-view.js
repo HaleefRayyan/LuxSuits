@@ -43,7 +43,7 @@ function Dialog({ dialog, title, children, onSubmit, submit, danger }) {
 }
 
 // Booking detail. Frontend only: actions change this page until it is reloaded.
-export function BookingView({ booking, today }) {
+export function BookingView({ booking, today, role }) {
   const [b, setB] = useState(booking);
   const [history, setHistory] = useState(() => initialHistory(booking));
   const [message, setMessage] = useState('');
@@ -57,6 +57,11 @@ export function BookingView({ booking, today }) {
   const delivery = b.fulfillment === 'delivery';
   const daysToEvent = daysBetween(today, b.event_date);
   const reviewNeeded = payment?.needs_review;
+  // Cancelling a paid booking issues a refund: owners only.
+  const canCancel = role === 'owner' || payment?.status !== 'paid';
+  const cancel = canCancel
+    ? <button type="button" className="button danger" onClick={() => cancelDialog.current.showModal()}>Batalkan pesanan</button>
+    : <p className="hint-text">Pembatalan pesanan yang sudah dibayar dilakukan oleh pemilik.</p>;
 
   function record(text, changes, note) {
     setB((current) => ({ ...current, ...changes }));
@@ -72,7 +77,7 @@ export function BookingView({ booking, today }) {
   if (b.state === 'held') {
     actions = <>
       {remind(`Halo ${b.name}, pesanan ${bookingCode(b.id)} di LuxSuits menunggu pembayaran. Selesaikan sebelum ${formatTime(b.hold_expires_at)} WIB agar setelan tetap kami simpan.`)}
-      <button type="button" className="button danger" onClick={() => cancelDialog.current.showModal()}>Batalkan pesanan</button>
+      {cancel}
     </>;
   } else if (b.state === 'confirmed') {
     actions = <>
@@ -81,7 +86,7 @@ export function BookingView({ booking, today }) {
       </button>
       {reviewNeeded && <p className="hint-text">Cek pembayaran dulu sebelum setelan diserahkan.</p>}
       <button type="button" className="button quiet" onClick={() => { setNewDate(b.event_date); dateDialog.current.showModal(); }}>Ubah tanggal acara</button>
-      <button type="button" className="button danger" onClick={() => cancelDialog.current.showModal()}>Batalkan pesanan</button>
+      {cancel}
     </>;
   } else if (b.state === 'picked_up' || b.state === 'late') {
     actions = <>

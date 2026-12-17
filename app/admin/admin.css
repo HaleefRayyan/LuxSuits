@@ -315,3 +315,50 @@ dl.block-gap { margin-top: 1.25rem; }
   .table.stack .thumb, .table.stack .hide-narrow { display: none; }
 }
 .inspect-title { margin-bottom: .9rem; }
+
+/* Menu groups and role preview */
+.admin-nav { gap: 1.25rem; }
+.nav-group { display: grid; gap: .2rem; }
+.nav-title { padding: 0 .75rem .2rem; color: #8f8f8f; font-size: .72rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; }
+.admin-side { overflow-y: auto; }
+.role-switch { display: flex; gap: .25rem; margin: 0 0 .6rem; padding: 0 .75rem; }
+.role-switch legend { padding: 0 0 .35rem; color: #8f8f8f; font-size: .78rem; font-weight: 600; }
+.role-switch button { flex: 1; min-height: 2.25rem; border: 1px solid #3a3a3a; border-radius: .5rem; background: none; color: #c4c4c4; font: inherit; font-size: .85rem; font-weight: 600; cursor: pointer; }
+.role-switch button[aria-pressed='true'] { background: var(--white); border-color: var(--white); color: var(--black); }
+.role-switch button:focus-visible { outline-color: var(--white); }
+@media (max-width: 860px) {
+  .admin-nav { gap: .15rem; }
+  .nav-group { display: contents; }
+  .nav-title { display: none; }
+}
+
+/* Reports */
+.toolbar .status-tabs { margin: 0; border: 0; flex: 1 1 auto; }
+.range { display: flex; flex-wrap: wrap; align-items: end; gap: .75rem; }
+.range label { width: 10.5rem; }
+.report-tally { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.report-tally div { display: grid; gap: .1rem; padding: 1rem 1rem 1.1rem; }
+.report-tally li + li div { border-left: 1px solid var(--line); }
+.report-tally strong { font-size: 1.75rem; }
+.report-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 2.5rem clamp(1.5rem, 3vw, 3rem); align-items: start; margin-bottom: 2.5rem; }
+.bars { width: 100%; border-collapse: collapse; }
+.bars th { width: 6.5rem; padding: .45rem 1rem .45rem 0; color: var(--muted); font-weight: 600; text-align: left; white-space: nowrap; }
+.bars td { display: flex; align-items: center; gap: .75rem; padding: .45rem 0; }
+.bar { flex: none; width: calc(var(--share) * (100% - 8rem)); min-width: 2px; height: 1.4rem; border-radius: .3rem; background: var(--black); }
+.bar-value { font-weight: 600; font-size: .9rem; white-space: nowrap; }
+@media (max-width: 1100px) {
+  .report-tally { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .report-tally li:nth-child(3) div { border-left: 0; }
+  .report-tally li:nth-child(n + 3) div { border-top: 1px solid var(--line); }
+  .report-grid { grid-template-columns: minmax(0, 1fr); }
+}
+.table tr.inactive td { color: var(--muted); }
+.link-button:disabled { opacity: .4; cursor: default; }
+.side-stack .actions label { font-size: .9rem; }
+.block-note { margin: 0 0 2rem; }
+fieldset.block > h2 { float: none; }
+fieldset.side-stack { min-width: 0; }
+.range { flex: none; }
+.range label { flex: none; }
+.report-grid .block + .block { margin-top: 0; }
+@media (max-width: 560px) { .range, .range label { flex: 1 1 100%; width: auto; } }

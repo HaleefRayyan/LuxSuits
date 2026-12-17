@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import { listSuitsAdmin } from '../../../../lib/admin.js';
 import { formatPrice, OCCASIONS } from '../../../../lib/options.js';
+import { getRole } from '../../../../lib/role.js';
 
 export const dynamic = 'force-dynamic';
 
@@ -8,6 +9,7 @@ export const metadata = { title: 'Setelan' };
 
 export default async function SuitsPage() {
   const suits = await listSuitsAdmin();
+  const owner = await getRole() === 'owner';
   const hidden = suits.filter((s) => !s.published).length;
   return (
     <>
@@ -16,9 +18,11 @@ export default async function SuitsPage() {
           <h1>Setelan</h1>
           <p>{suits.length} setelan{hidden ? `, ${hidden} disembunyikan dari situs` : ', semuanya tampil di situs'}.</p>
         </div>
-        <div className="admin-head-actions">
-          <Link className="button" href="/admin/setelan/baru">Tambah setelan</Link>
-        </div>
+        {owner && (
+          <div className="admin-head-actions">
+            <Link className="button" href="/admin/setelan/baru">Tambah setelan</Link>
+          </div>
+        )}
       </header>
 
       <ul className="suit-cards">

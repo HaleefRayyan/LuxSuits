@@ -18,6 +18,7 @@ export function SiteFrame({ children }) {
           <nav aria-label="Kaki halaman">
             <Link href="/suits">Koleksi</Link>
             <Link href="/cara-sewa">Cara sewa</Link>
+            <Link href="/cek-pesanan">Cek pesanan</Link>
             <Link href="/kontak">Kontak</Link>
             <Link href="/syarat">Syarat dan privasi</Link>
           </nav>

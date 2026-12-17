@@ -2,6 +2,7 @@
 
 import Link from 'next/link';
 import { useEffect, useRef, useState } from 'react';
+import { bookingCode } from '../lib/admin-labels.js';
 import { priceLines, validateDelivery, validateDetails } from '../lib/booking.js';
 import { addDays, formatDate } from '../lib/dates.js';
 import { formatPrice, SHOP, toQuery, whatsappUrl } from '../lib/options.js';
@@ -90,7 +91,7 @@ export function BookingFlow({ suit, date, jacket, trousers }) {
     moved.current = true;
     setPayment((p) => ({ ...p, status: 'processing' }));
     setTimeout(() => setPayment((p) => ({
-      ...p, status, number: p.number ?? `LX-${String(Math.floor(Math.random() * 1e6)).padStart(6, '0')}`,
+      ...p, status, number: p.number ?? bookingCode(Math.floor(Math.random() * 1e5)),
     })), 900);
   }
 
@@ -119,7 +120,10 @@ export function BookingFlow({ suit, date, jacket, trousers }) {
         <p>Nomor pesanan <strong className="count">{payment.number}</strong>. Simpan nomor ini.</p>
         <p>{handover}{form.method === 'delivery' ? ` ke ${form.address}` : ` di ${SHOP.address}`}. Bawa nomor pesanan dan kartu identitas.</p>
         {summary}
-        <p><a className="button" href={whatsappUrl(`Halo LuxSuits, saya ingin bertanya tentang pesanan ${payment.number}.`)}>Hubungi lewat WhatsApp</a></p>
+        <p className="panel-actions">
+          <Link className="button" href={`/cek-pesanan?kode=${payment.number}`}>Lihat status pesanan</Link>
+          <a className="button quiet" href={whatsappUrl(`Halo LuxSuits, saya ingin bertanya tentang pesanan ${payment.number}.`)}>Hubungi lewat WhatsApp</a>
+        </p>
         <p><Link href="/">Kembali ke beranda</Link></p>
       </div>
     );

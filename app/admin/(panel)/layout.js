@@ -1,14 +1,19 @@
 import Link from 'next/link';
 import { AdminNav } from '../../../components/admin/admin-nav.js';
+import { RoleSwitch } from '../../../components/admin/role-switch.js';
 import { Logo } from '../../../components/logo.js';
 import { listBookings } from '../../../lib/admin.js';
 import { effectiveStatus } from '../../../lib/admin-labels.js';
 import { today } from '../../../lib/dates.js';
+import { getCurrentStaff, getRole } from '../../../lib/role.js';
+import { ROLES } from '../../../lib/staff.js';
 
 export const dynamic = 'force-dynamic';
 
 export default async function PanelLayout({ children }) {
   const now = today();
+  const role = await getRole();
+  const me = await getCurrentStaff();
   const out = (await listBookings({ status: 'picked_up', today: now }))
     .map((booking) => effectiveStatus(booking, now));
   return (
@@ -19,9 +24,10 @@ export default async function PanelLayout({ children }) {
           <Logo />
           <span>Admin</span>
         </Link>
-        <AdminNav returns={out.length} late={out.includes('late')} />
+        <AdminNav returns={out.length} late={out.includes('late')} role={role} />
         <div className="admin-side-foot">
-          <p>Masuk sebagai Staf toko</p>
+          <p>{me?.name} · {ROLES[role]}</p>
+          <RoleSwitch role={role} />
           <Link href="/" target="_blank">Lihat situs</Link>
           <Link href="/admin/masuk">Keluar</Link>
         </div>

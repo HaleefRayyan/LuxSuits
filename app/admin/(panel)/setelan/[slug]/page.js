@@ -2,6 +2,7 @@ import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { SuitForm } from '../../../../../components/admin/suit-form.js';
 import { getSuitAdmin } from '../../../../../lib/admin.js';
+import { getRole } from '../../../../../lib/role.js';
 
 export const dynamic = 'force-dynamic';
 
@@ -24,7 +25,7 @@ export default async function SuitEditPage({ params }) {
         </div>
         {suit.published && <div className="admin-head-actions"><Link className="button quiet" href={`/suits/${suit.slug}`} target="_blank">Lihat di situs</Link></div>}
       </header>
-      <SuitForm key={suit.slug} suit={suit} />
+      <SuitForm key={suit.slug} suit={suit} role={await getRole()} />
     </>
   );
 }
