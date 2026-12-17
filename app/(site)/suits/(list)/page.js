@@ -5,8 +5,9 @@ import { SuitGrid } from '../../../../components/suit-grid.js';
 import { listSuits } from '../../../../lib/catalog.js';
 import { addDays, earliestEvent, formatDate, parseEventDate } from '../../../../lib/dates.js';
 import { readFilters, toQuery, whatsappUrl } from '../../../../lib/options.js';
+import { pageMeta } from '../../../../lib/seo.js';
 
-export const metadata = { title: 'Koleksi' };
+export const metadata = pageMeta({ title: 'Koleksi', description: 'Semua jas dan tuksedo sewa LuxSuits. Saring menurut tanggal acara, ukuran, jenis acara, dan warna, lalu lihat harga sewa dan ketersediaan.', path: '/suits' });
 
 // Nearby dates that do have matching suits.
 async function nearbyDates(date, filters, min) {

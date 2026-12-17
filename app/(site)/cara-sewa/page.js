@@ -2,8 +2,9 @@ import Link from 'next/link';
 import { Faq } from '../../../components/faq.js';
 import { Steps } from '../../../components/steps.js';
 import { formatPrice, SHOP } from '../../../lib/options.js';
+import { pageMeta } from '../../../lib/seo.js';
 
-export const metadata = { title: 'Cara sewa', description: 'Langkah sewa, pengantaran, pengembalian, dan panduan ukuran.' };
+export const metadata = pageMeta({ title: 'Cara sewa', description: 'Cara sewa jas di LuxSuits: pilih tanggal dan ukuran, bayar online, ambil atau terima setelan sehari sebelum acara, lalu kembalikan sehari sesudahnya. Lengkap dengan panduan ukuran.', path: '/cara-sewa' });
 
 export default function CaraSewa() {
   return (

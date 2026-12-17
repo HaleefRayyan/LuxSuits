@@ -8,8 +8,16 @@ import { Steps } from '../../components/steps.js';
 import { getSuit, listSuits } from '../../lib/catalog.js';
 import { addDays, earliestEvent, formatDate, parseEventDate } from '../../lib/dates.js';
 import { formatPrice, SHOP } from '../../lib/options.js';
+import { JsonLd } from '../../components/json-ld.js';
+import { pageMeta, shopJsonLd } from '../../lib/seo.js';
 
 export const dynamic = 'force-dynamic';
+
+export const metadata = pageMeta({
+  description: `Sewa jas dan tuksedo untuk wisuda, pesta, dan acara formal di ${SHOP.city}. Pilih tanggal acara, padukan ukuran jas dan celana, lalu ambil di toko atau minta diantar.`,
+  path: '/',
+  ogTitle: 'LuxSuits: sewa jas untuk wisuda dan acara',
+});
 
 export default async function Home({ searchParams }) {
   const { date, error } = parseEventDate((await searchParams).date);
@@ -18,6 +26,7 @@ export default async function Home({ searchParams }) {
   const range = { min, max: addDays(min, 365) };
   return (
     <>
+      <JsonLd data={shopJsonLd()} />
       <section className="hero">
         <div className="hero-photo">
           <Image src="/photos/hero.jpg" alt="Jas hitam bergaris halus di atas meja kayu, terkena cahaya" fill priority sizes="100vw" />

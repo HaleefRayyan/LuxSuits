@@ -1,13 +1,12 @@
 import { Bodoni_Moda, Hanken_Grotesk } from 'next/font/google';
 import './globals.css';
+import { SITE_URL } from '../lib/seo.js';
 
 const display = Bodoni_Moda({ subsets: ['latin'], axes: ['opsz'], variable: '--font-display' });
 const text = Hanken_Grotesk({ subsets: ['latin'], variable: '--font-text' });
 
-const site = process.env.VERCEL_PROJECT_PRODUCTION_URL;
-
 export const metadata = {
-  metadataBase: new URL(site ? `https://${site}` : 'http://localhost:3000'),
+  metadataBase: new URL(SITE_URL),
   title: { default: 'LuxSuits: sewa jas untuk wisuda dan acara', template: '%s | LuxSuits' },
   description: 'Sewa jas dan tuksedo untuk wisuda, pesta, dan acara formal.',
 };

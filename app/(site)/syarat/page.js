@@ -1,4 +1,6 @@
-export const metadata = { title: 'Syarat dan privasi' };
+import { pageMeta } from '../../../lib/seo.js';
+
+export const metadata = pageMeta({ title: 'Syarat dan privasi', description: 'Syarat sewa LuxSuits: deposit, ganti tanggal, pembatalan, keterlambatan, kerusakan, dan cara kami menjaga data Anda.', path: '/syarat' });
 
 export default function Syarat() {
   return (

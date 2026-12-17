@@ -7,17 +7,21 @@ import { SuitGrid } from '../../../../components/suit-grid.js';
 import { getSizes, getSuit, listSuits } from '../../../../lib/catalog.js';
 import { addDays, earliestEvent, parseEventDate } from '../../../../lib/dates.js';
 import { formatPrice, OCCASIONS, readFilters, toQuery, whatsappUrl } from '../../../../lib/options.js';
+import { listText, pageMeta, snippet } from '../../../../lib/seo.js';
 
 const loadSuit = cache(getSuit);
 
 export async function generateMetadata({ params }) {
   const suit = await loadSuit((await params).slug);
   if (!suit) return {};
-  return {
+  const occasions = listText(suit.occasions.map((o) => OCCASIONS[o]?.toLowerCase()).filter(Boolean));
+  const lead = `Sewa ${suit.name} ${formatPrice(suit.rental_price)}${occasions ? ` untuk ${occasions}` : ''}. Deposit ${formatPrice(suit.deposit)} dikembalikan.`;
+  return pageMeta({
     title: `Sewa ${suit.name}`,
-    description: suit.description,
-    openGraph: { title: `Sewa ${suit.name}`, description: suit.description, images: suit.photos.slice(0, 1).map((p) => p.url) },
-  };
+    description: snippet(`${lead} ${suit.description ?? ''}`.trim()),
+    path: `/suits/${suit.slug}`,
+    siteImage: false,
+  });
 }
 
 export default async function Suit({ params, searchParams }) {
