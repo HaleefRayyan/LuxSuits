@@ -7,7 +7,7 @@ import { useEffect, useRef } from 'react';
 const GROUPS = [
   ['Operasional', [['/admin', 'Hari ini'], ['/admin/pesanan', 'Pesanan'], ['/admin/pengembalian', 'Pengembalian'], ['/admin/ketersediaan', 'Ketersediaan']]],
   ['Katalog', [['/admin/setelan', 'Setelan'], ['/admin/pelanggan', 'Pelanggan']]],
-  ['Pemilik', [['/admin/laporan', 'Laporan'], ['/admin/staf', 'Staf']], 'owner'],
+  ['Pemilik', [['/admin/laporan', 'Laporan'], ['/admin/staf', 'Staf'], ['/admin/email', 'Email']], 'owner'],
 ];
 
 export function AdminNav({ returns, late, role }) {

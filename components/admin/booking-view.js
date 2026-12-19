@@ -148,11 +148,13 @@ export function BookingView({ booking, today, role }) {
       </button>
       {reviewNeeded && <p className="hint-text">Cek pembayaran dulu sebelum setelan diserahkan.</p>}
       <button type="button" className="button quiet" onClick={() => { setNewDate(b.event_date); dateDialog.current.showModal(); }}>Ubah tanggal acara</button>
+      <Link className="button quiet" href={`/admin/cetak/${b.id}`}>Cetak serah terima</Link>
       {cancel}
     </>;
   } else if (b.state === 'picked_up' || b.state === 'late') {
     actions = <>
       <Link className="button" href={`/admin/pengembalian/${b.id}`}>Cek pengembalian</Link>
+      <Link className="button quiet" href={`/admin/cetak/${b.id}`}>Cetak serah terima</Link>
       {remind(b.state === 'late'
         ? `Halo ${b.name}, setelan ${b.items[0]?.suit} seharusnya kembali ${formatDate(b.return_date)}. Kapan bisa dikembalikan?`
         : `Halo ${b.name}, pengingat: setelan ${b.items[0]?.suit} kembali ${formatDate(b.return_date)}. Terima kasih.`)}

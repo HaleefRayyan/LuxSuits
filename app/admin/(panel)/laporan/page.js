@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import { CsvButton } from '../../../../components/admin/csv-button.js';
 import { OwnerOnly } from '../../../../components/admin/owner-only.js';
+import { WeekChart } from '../../../../components/admin/week-chart.js';
 import { depositsHeld, listPayments, listRefunds } from '../../../../lib/admin.js';
 import { bookingCode, bookingFees, formatTime, PAYMENT, PAYMENT_TYPE } from '../../../../lib/admin-labels.js';
 import { addDays, formatDate, formatShortDate, today } from '../../../../lib/dates.js';
@@ -42,7 +43,6 @@ export default async function ReportsPage({ searchParams }) {
   const weeks = new Map();
   for (let w = weekOf(from); w <= to; w = addDays(w, 7)) weeks.set(w, 0);
   for (const p of income) weeks.set(weekOf(p.day), (weeks.get(weekOf(p.day)) ?? 0) + p.income);
-  const peak = Math.max(1, ...weeks.values());
 
   const suits = new Map();
   for (const p of income) {
@@ -85,20 +85,7 @@ export default async function ReportsPage({ searchParams }) {
       <div className="report-grid">
         <section className="block" aria-labelledby="week-title">
           <h2 id="week-title">Pendapatan per minggu</h2>
-          <table className="bars">
-            <caption className="sr">Pendapatan per minggu, mulai hari Senin</caption>
-            <tbody>
-              {[...weeks].map(([week, amount]) => (
-                <tr key={week}>
-                  <th scope="row">{formatShortDate(week)}</th>
-                  <td>
-                    <span className="bar" style={{ '--share': amount / peak }} aria-hidden="true" />
-                    <span className="bar-value">{formatPrice(amount)}</span>
-                  </td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
+          <WeekChart weeks={[...weeks].map(([week, amount]) => ({ week, amount }))} />
         </section>
         <section className="block" aria-labelledby="suit-title">
           <h2 id="suit-title">Per setelan</h2>
